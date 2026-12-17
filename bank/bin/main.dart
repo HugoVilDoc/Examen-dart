@@ -138,8 +138,8 @@ void processTransaction(List<BankAccount> accounts, {required bool isDeposit}) {
   final amount = parseAmount(stdin.readLineSync());
   if (amount == null || amount <= 0) {
     print(AppConstants.invalidAmountMessage);
-    return;
-  }
+    return; 
+  }     
 
   final completed = isDeposit ? account.deposit(amount) : account.withdraw(amount);
   if (!completed) {
