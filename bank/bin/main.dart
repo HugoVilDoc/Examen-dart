@@ -99,7 +99,7 @@ int openAccount(List<BankAccount> accounts, int nextAccountNumber) {
     ownerName: ownerName,
     email: email,
     accountType: accountType,
-    balance: 0.0,
+    balance: initialDeposit,
   );
   accounts.add(account);
   print('${AppConstants.accountCreatedMessage} Number: ${account.accountNumber}');
@@ -142,6 +142,7 @@ void processTransaction(List<BankAccount> accounts, {required bool isDeposit}) {
   }     
 
   final completed = isDeposit ? account.deposit(amount) : account.withdraw(amount);
+  
   if (!completed) {
     print(AppConstants.insufficientFundsMessage);
     return;
