@@ -25,9 +25,12 @@ class BankAccount {
 
   bool withdraw(double amount) {
     if (!isActive || amount <= 0 || amount > balance) return false;
+
     
     balance -= amount;
       
+
+  
     return true;
   }
 

@@ -142,6 +142,7 @@ void processTransaction(List<BankAccount> accounts, {required bool isDeposit}) {
   }     
 
   final completed = isDeposit ? account.deposit(amount) : account.withdraw(amount);
+ 
   if (!completed) {
     print(AppConstants.insufficientFundsMessage);
     return;
